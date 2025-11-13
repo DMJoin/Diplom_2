@@ -2,7 +2,7 @@ import pytest
 import requests
 import allure
 from datasets import *
-from urls import BASE_URL
+from urls import BASE_URL, LOGIN_ENDPOINT
 from message import ERROR_INCORRECT_DATA
 
 class TestLoginUser:
@@ -12,7 +12,7 @@ class TestLoginUser:
         payload = new_user_credentials
         user_response = create_user["response"]
         user_text = user_response.json()
-        response = requests.post(f'{BASE_URL}/api/auth/login', data=payload)
+        response = requests.post(f'{BASE_URL}/{LOGIN_ENDPOINT}', data=payload)
         login_data = response.json()
         assert response.status_code == 200
         assert login_data["success"] == True
@@ -25,7 +25,7 @@ class TestLoginUser:
     def test_incorrect_login(self, create_user, delete_user):
         user_response = create_user["response"]
         user_text = user_response.json()
-        response = requests.post(f'{BASE_URL}/api/auth/login', data=incorrect_email)
+        response = requests.post(f'{BASE_URL}/{LOGIN_ENDPOINT}', data=incorrect_email)
         response_text = response.json()
         assert response.status_code == 401
         assert response_text["success"] == False
@@ -37,7 +37,7 @@ class TestLoginUser:
     def test_incorrect_password(self, create_user, delete_user):
         user_response = create_user["response"]
         user_text = user_response.json()
-        response = requests.post(f'{BASE_URL}/api/auth/login', data=incorrect_password)
+        response = requests.post(f'{BASE_URL}/{LOGIN_ENDPOINT}', data=incorrect_password)
         response_text = response.json()
         assert response.status_code == 401
         assert response_text["success"] == False

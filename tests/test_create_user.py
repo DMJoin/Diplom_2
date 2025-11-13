@@ -1,7 +1,7 @@
 import pytest 
 import requests
 import allure
-from urls import BASE_URL
+from urls import BASE_URL, REGISTER_ENDPOINT
 from datasets import *
 from message import ERROR_DUPLICATE_LOGIN, ERROR_INSUFFICIENT_DATA
 
@@ -10,7 +10,7 @@ class TestCreateUser:
     def test_create_user_succes(self, delete_user):
         
         payload = new_user_credentials
-        response = requests.post(f'{BASE_URL}/api/auth/register', data=payload)
+        response = requests.post(f'{BASE_URL}/{REGISTER_ENDPOINT}', data=payload)
         response_text = response.json()
         assert response.status_code == 200
         assert response_text["success"] == True
@@ -25,7 +25,7 @@ class TestCreateUser:
         payload = new_user_credentials
         first_user_response = create_user["response"]
         first_user_text = first_user_response.json()
-        response = requests.post(f'{BASE_URL}/api/auth/register', data=payload)
+        response = requests.post(f'{BASE_URL}/{REGISTER_ENDPOINT}', data=payload)
         response_text = response.json()
         assert response.status_code == 403
         assert response_text["success"] == False
@@ -38,7 +38,7 @@ class TestCreateUser:
     @pytest.mark.parametrize('empty_field', empty_authorization_fields)
     def test_create_courier_with_empty_field_fails(self, empty_field):
         payload = empty_field
-        response = requests.post(f'{BASE_URL}/api/auth/register', data=payload)
+        response = requests.post(f'{BASE_URL}/{REGISTER_ENDPOINT}', data=payload)
         assert response.status_code == 403
         assert ERROR_INSUFFICIENT_DATA in response.json()["message"]
 

@@ -1,7 +1,7 @@
 import pytest 
 import requests
 import allure
-from urls import BASE_URL
+from urls import BASE_URL, ORDERS_ENDPOINT
 from datasets import *
 from message import *
 
@@ -14,7 +14,7 @@ class TestReceiptOrdersUser:
         access_token = user_text["accessToken"]
         create_order(ingredients, access_token)
         headers = {"Authorization": access_token}
-        response = requests.get(f'{BASE_URL}/api/orders', headers=headers)
+        response = requests.get(f'{BASE_URL}/{ORDERS_ENDPOINT}', headers=headers)
         response_text = response.json()
         assert response.status_code == 200 
         assert response_text["success"] == True
@@ -28,7 +28,7 @@ class TestReceiptOrdersUser:
         user_text = user_response.json() 
         access_token = user_text["accessToken"]
         create_order(ingredients, access_token)
-        response = requests.get(f'{BASE_URL}/api/orders')
+        response = requests.get(f'{BASE_URL}/{ORDERS_ENDPOINT}')
         response_text = response.json()
         assert response.status_code == 401
         assert response_text["success"] == False

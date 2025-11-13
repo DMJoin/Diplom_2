@@ -1,1 +1,5 @@
-BASE_URL = 'https://stellarburgers.education-services.ru'
+BASE_URL = "https://stellarburgers.education-services.ru"
+REGISTER_ENDPOINT = "api/auth/register"
+LOGIN_ENDPOINT = "api/auth/login"
+ORDERS_ENDPOINT = "api/orders"
+AUTHENTICATION_ENDPOINT = "api/auth/user"
