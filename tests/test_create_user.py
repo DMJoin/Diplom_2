@@ -7,9 +7,10 @@ from message import ERROR_DUPLICATE_LOGIN, ERROR_INSUFFICIENT_DATA
 
 class TestCreateUser:
     @allure.title('Успешное создание нового пользователя')
-    def test_create_user_succes(self, create_user, delete_user):
-    
-        response = create_user["response"]
+    def test_create_user_succes(self, delete_user):
+        
+        payload = new_user_credentials
+        response = requests.post(f'{BASE_URL}/api/auth/register', data=payload)
         response_text = response.json()
         assert response.status_code == 200
         assert response_text["success"] == True
