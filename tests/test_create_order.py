@@ -2,7 +2,7 @@ import pytest
 import requests
 import allure
 from datasets import *
-from urls import BASE_URL
+from urls import BASE_URL, ORDERS_ENDPOINT
 from message import *
 
 class TestCreateOrder:
@@ -14,7 +14,7 @@ class TestCreateOrder:
         access_token = user_text["accessToken"]
         payload = ingredients_for_order
         headers = {"Authorization": access_token}
-        response = requests.post(f'{BASE_URL}/api/orders', headers=headers, json=payload)
+        response = requests.post(f'{BASE_URL}/{ORDERS_ENDPOINT}', headers=headers, json=payload)
         response_text = response.json()
         assert response.status_code == 200
         assert response_text["success"] == True
@@ -25,7 +25,7 @@ class TestCreateOrder:
 
     @allure.title('Успешное создание заказа с ингредиентами неавторизованным пользователем')
     def test_create_order_with_ingredients_unautorized_user_success(self):
-        response = requests.post(f'{BASE_URL}/api/orders', json=ingredients_for_order)
+        response = requests.post(f'{BASE_URL}/{ORDERS_ENDPOINT}', json=ingredients_for_order)
         response_text = response.json()
         assert response.status_code == 200
         assert response_text["success"] == True
@@ -38,7 +38,7 @@ class TestCreateOrder:
         access_token = user_text["accessToken"]
         payload = order_without_ingredients
         headers = {"Authorization": access_token}
-        response = requests.post(f'{BASE_URL}/api/orders', headers=headers, json=payload)
+        response = requests.post(f'{BASE_URL}/{ORDERS_ENDPOINT}', headers=headers, json=payload)
         response_text = response.json()
         assert response.status_code == 400
         assert response_text["success"] == False
@@ -52,7 +52,7 @@ class TestCreateOrder:
         access_token = user_text["accessToken"]
         payload = incorrect_ingredient_hash
         headers = {"Authorization": access_token}
-        response = requests.post(f'{BASE_URL}/api/orders', headers=headers, json=payload)
+        response = requests.post(f'{BASE_URL}/{ORDERS_ENDPOINT}', headers=headers, json=payload)
         assert response.status_code == 500
         assert "Internal Server Error" in response.text
         delete_user(access_token)
